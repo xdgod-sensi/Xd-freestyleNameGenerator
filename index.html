@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090713"><title>XD × Freestyle | FF Nickname Generator</title>
+<style>
+:root{--bg:#090713;--panel:#171020;--line:#49305f;--purple:#963de0;--pink:#dda0ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#38205c,var(--bg) 55%);color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:16px}.brand{text-align:center;font-size:clamp(30px,8vw,48px);font-weight:1000;letter-spacing:2px;padding:18px 0 4px;text-shadow:0 0 20px #a855f7}.brand span{color:var(--pink)}
+.tag{text-align:center;color:#b9a6ca;font-size:10px;letter-spacing:4px}
+.hero{display:flex;align-items:center;gap:16px;padding:14px;margin:22px 0;background:#1a1128;border:1px solid #74469b;border-radius:18px}
+.hero img{width:120px;height:120px;object-fit:cover;object-position:center 20%;border-radius:12px}.hero h1{font-size:23px;margin:0 0 8px}.hero p,.note{color:#b9a9c6;font-size:12px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:1px solid #674486;border-radius:20px;padding:5px 8px;font-size:10px;color:#ead8ff}
+section{background:#130e1d;border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}
+h2{font-size:16px;margin:0 0 12px}.tabs,.symbols{display:flex;gap:7px;flex-wrap:wrap}.tab,.sym,.btn,select,input{border:1px solid #51376a;border-radius:10px;background:#21172e;color:white;padding:11px;font-size:13px}.tab.active,.primary{background:#8137c1;border-color:#c38aff}
+button{cursor:pointer}.full{width:100%;margin-top:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:#d8c5e8;font-size:12px;margin:12px 0 6px}input,select{width:100%;background:#0c0912}.sym.selected{background:#8137c1}
+.output{text-align:center;padding:20px 10px;margin:14px 0;background:linear-gradient(120deg,#29143c,#120d1b);border:1px solid #8950b5;border-radius:14px}
+.output small{font-size:10px;letter-spacing:2px;color:#c9a8e4}.nickname{font-size:clamp(24px,7vw,38px);font-weight:900;overflow-wrap:anywhere;margin:14px 0;color:#f1ddff;min-height:42px}
+.actions{display:flex;gap:8px}.actions>*{flex:1}.entry{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#21172e;padding:10px;border:1px solid #3c2b4b;border-radius:9px;font-size:13px;overflow-wrap:anywhere}.entry button{background:#39234c;color:white;border:1px solid #654080;border-radius:7px;padding:7px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.social{display:flex;gap:10px}.social a{flex:1;text-align:center;padding:13px;border-radius:10px;background:#2b173b;border:1px solid #70468e;font-weight:bold}.social a:first-child{background:#711c2b}
+footer{text-align:center;color:#8f819d;font-size:11px;padding:22px}
+@media(max-width:520px){.wrap{padding:12px}.hero img{width:92px;height:105px}.hero h1{font-size:18px}.grid2,.list{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="brand">XD <span>×</span> FREESTYLE</div><div class="tag">FREE FIRE NICKNAME GENERATOR</div>
+<div class="hero"><img src="assets/xcussedgod-logo.png" alt="XcussedGod artwork"><div><h1>CREATE YOUR IDENTITY.</h1><p>Freestyle names · Mallu names · Fonts · Symbols. Pick a nickname that feels like yours.</p><div class="pills"><span class="pill">500+ FREESTYLE</span><span class="pill">100+ MALLU</span><span class="pill">ONE-TAP COPY</span></div></div></div>
+<section><h2>⚡ Choose collection</h2><div class="tabs" id="tabs"><button class="tab active" data-cat="All">All</button><button class="tab" data-cat="Freestyle">Freestyle</button><button class="tab" data-cat="Mallu">Mallu Style</button><button class="tab" data-cat="Mystery">Mystery</button><button class="tab" data-cat="Pro">Pro Player</button></div><label>Search names</label><input id="search" placeholder="Search KUTTAN, Xcussed, 97..."></section>
+<section><h2>🎮 Nickname generator</h2><div class="grid2"><div><label>Category</label><select id="category"><option>All</option><option>Freestyle</option><option>Mallu</option><option>Mystery</option><option>Pro</option></select></div><div><label>Font style</label><select id="font"><option value="normal">Original</option><option value="full">Fullwidth</option><option value="bold">Bold Unicode</option><option value="gothic">Gothic</option></select></div></div>
+<label>➕ Add symbols (select up to 2)</label><div class="symbols" id="symbols"></div>
+<label>Or type your own nickname</label><input id="custom" maxlength="24" placeholder="Example: SIYAN, KUTTAN, XcussedGod">
+<div class="output"><small>YOUR GENERATED NICKNAME</small><div class="nickname" id="nickname">XcussedGod</div><div class="actions"><button class="btn primary" id="copy">📋 Copy name</button><button class="btn" id="save">♡ Favourite</button></div></div>
+<button class="btn primary full" id="generate">⚡ GENERATE RANDOM NAME</button><p class="note">Some Unicode fonts and symbols may not be accepted by Free Fire. Paste in-game to test compatibility.</p></section>
+<section><h2>♡ Saved favourites</h2><div class="list" id="favourites"><p class="note">Your saved names appear here.</p></div></section>
+<section><h2>🔥 Nickname database</h2><p class="note" id="count"></p><div class="list" id="database"></div><button class="btn full" id="more">Show more names</button></section>
+<section><h2>Follow XcussedGod</h2><div class="social"><a href="https://youtube.com/@xcussedgod?si=I_TWY0AiO_RuR4d7" target="_blank">▶ YouTube</a><a href="https://www.instagram.com/xcussedgod?bqrl=MXNnYzVyZjk4YW9sMw==" target="_blank">◎ Instagram</a></div></section>
+<footer>XD × FREESTYLE · MADE BY XCUSSEDGOD<br>Fan-made tool. Not affiliated with Garena Free Fire.</footer></div>
+<script>
+const malluBase=["KUTTAN","SULTHAN","RAAVANAN","CHETTA","KOMBAN","KALIPPU","VAAZH","PORALI","KAALI","THUG","MALLU","CHEKKA","MAYAVI","PADAYALI","CHANKU","KARINKALI","PULI","SIMHAM","VETTAM","THAMBURAN","KARANAVAR","ROWdy","MALAYALI","KALLAN","KURUP"];
+const malluFormats=["亗{n}","『{n}』","{n}ツ","{n}々"];
+const mallu=malluBase.flatMap(n=>malluFormats.map(f=>f.replace("{n}",n)));
+const curated=["P!x HowK","7xz Onf!re","X!N Havoc","Nøt Xcited","Pʀɪme Zyx","XyLON!X","V!X Onfire","乂Nøva X","Zᴇʀø Xit","X!N Vamos","7xz Phantom","Nøt R!ght","P!x Reaper","X̶YCLONE!","VΛMOS X","Pʀɪme Haze","Xit!Nox","Nøt Sᴏʟᴏ","Zx Onfire","X!T Savage","P!x Vortex","X!N RAVEN","Nøt 7even","Pʀɪme K!D","7xz NøMercy","XyN V!PER","Nøt V!be","whø97?","Nøbodyツ","X!T.exe","Huh97?","V!X unknown","P!x Nøva","Xit¿","Nøt 4U","X!N AURA","P!x 404","XyCLONE!","whøX","N!ght.exe","XcussedGod","XD A!MC⚙RE","who97?","unknown","NøtREAL","X̶CØRE","VΛMØS","Nøthing","Pʀɪme Xit!","Nот Ѕ!x9","Xi̶ꪀ VAMOS"];
+const roots=["X","Z","V","P!x","7xz","Nøt","X!N","Pʀɪme","Zx","VΛ","N!","Xy","A!M","whø","K!","RΛ"];
+const cores=["VAMOS","ONF!RE","HOWK","NOVA","VORTEX","HAVOC","RAAVAN","SULTAN","KOMBAN","KUTTAN","CLONE","AURA","RAVEN","PHANTOM","NØX","ZYX","REAPER","THUG","MAYAVI","PORALI","97","404","UNKNOWN","XCORE","SAVAGE","HΛZE","N!GHT","WOLF","GHOST","FURY","BLAZE","K!NG","NOIR","R!OT","VENOM","STORM","FROST","KARMA","V!PER","SHADOW","LEGEND"];
+const tails=["","!","?","ツ","々","","⚙","₉₇",".exe","X","亗","么"];
+const freestyle=[...new Set([...curated,...roots.flatMap(r=>cores.flatMap(c=>tails.map(t=>r+" "+c+t)))])];
+const mystery=["unknown","who97?","Huh?","NøtREAL","Nøthing","whøX","Xcussed?","Nøbody","Xit404","Lost!","Who Am I?","NøName","Unknown.exe","Nøt Found","X!N 97?","P!x 404","Nøt 4U","NøSignal","404 Human","No Clue"];
+const pro=["7xz VAMOS","Pʀɪme Xit!","X!N VAMOS","P!x Reaper","XyCLONE!","Zx Onfire","VΛMØS","X!T Savage","7xz Phantom","Pʀɪme Zyx","XcussedGod","XD A!MC⚙RE","X!N AURA","P!x Vortex","X̶CØRE"];
+const db={Freestyle:freestyle,Mallu:mallu,Mystery:mystery,Pro:pro};
+const all=[...new Set([...freestyle,...mallu,...mystery,...pro])];
+let active="All",symbolsChosen=[],saved=[],shown=30,current="XcussedGod";
+const symbols=["亗","ツ","々","乂","么","","⚙","★","彡","〆","メ","『","』","꧁","꧂","!","?","₉₇","X","Ø","Λ","̶"];
+const symbox=document.getElementById("symbols");
+symbols.forEach(s=>{let b=document.createElement("button");b.className="sym";b.textContent=s;b.onclick=()=>{if(symbolsChosen.includes(s)){symbolsChosen=symbolsChosen.filter(x=>x!==s);b.classList.remove("selected")}else if(symbolsChosen.length<2){symbolsChosen.push(s);b.classList.add("selected")}};symbox.append(b)});
+function fontify(t,style){let from="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",to=style==="full"?"ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ":style==="bold"?"𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇":"𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷";if(style==="normal")return t;return [...t].map(c=>{let i=from.indexOf(c);return i<0?c:[...to][i]||c}).join("")}
+function pool(){return active==="All"?all:db[active]}
+function generate(){let raw=document.getElementById("custom").value.trim()||pool()[Math.floor(Math.random()*pool().length)];let styled=fontify(raw,document.getElementById("font").value);if(symbolsChosen.length)styled=symbolsChosen[0]+styled+(symbolsChosen[1]||"");current=styled;document.getElementById("nickname").textContent=current}
+function copy(t=current){let done=()=>{let b=document.getElementById("copy"),old=b.textContent;b.textContent="✓ Copied";setTimeout(()=>b.textContent=old,1000)};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done));else fallback(t,done)}
+function fallback(t,done){let x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();document.execCommand("copy");x.remove();done()}
+function entry(n){let d=document.createElement("div");d.className="entry";let s=document.createElement("span");s.textContent=n;let b=document.createElement("button");b.textContent="Copy";b.onclick=()=>copy(n);d.append(s,b);return d}
+function render(){let q=document.getElementById("search").value.toLowerCase(),arr=pool().filter(n=>n.toLowerCase().includes(q));document.getElementById("count").textContent=arr.length+" names in this category · "+all.length+" unique database entries";let el=document.getElementById("database");el.innerHTML="";arr.slice(0,shown).forEach(n=>el.append(entry(n)));document.getElementById("more").style.display=arr.length>shown?"block":"none"}
+function category(c){active=c;document.getElementById("category").value=c;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.cat===c));shown=30;render()}
+document.getElementById("tabs").onclick=e=>{let b=e.target.closest("[data-cat]");if(b)category(b.dataset.cat)};
+document.getElementById("category").onchange=e=>category(e.target.value);
+document.getElementById("search").oninput=()=>{shown=30;render()};
+document.getElementById("generate").onclick=generate;document.getElementById("copy").onclick=()=>copy();document.getElementById("font").onchange=generate;
+document.getElementById("save").onclick=()=>{if(!saved.includes(current))saved.unshift(current);let el=document.getElementById("favourites");el.innerHTML="";saved.forEach(n=>el.append(entry(n)))};
+document.getElementById("more").onclick=()=>{shown+=30;render()};
+render();
+</script></body></html>
